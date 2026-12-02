@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#12DaysOfFlutter by Ivanna Kaceviča</title>
+<meta name="description" content="Open a door each day for one Flutter or Dart topic, explained in six slides.">
+<meta name="theme-color" content="#1F5BFF">
+<meta property="og:type" content="website">
+<meta property="og:title" content="12 days of Flutter">
+<meta property="og:description" content="Open a door each day for one Flutter or Dart topic, explained in six slides.">
+<meta property="og:image" content="https://happycode.studio/12-days-of-flutter/og.png">
+<meta property="og:url" content="https://happycode.studio/12-days-of-flutter/">
+<link rel="canonical" href="https://happycode.studio/12-days-of-flutter/">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/poppins-ExtraBold.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/doors.css">
+<link rel="stylesheet" href="css/viewer.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<!-- The announcement slide's icons, in day order. Day 1 keeps its deck's ornament. Paths from educational_posts/24_days_of_flutter/title_icons.py. -->
+<svg class="unseen" aria-hidden="true">
+  <symbol id="icon-1" viewBox="0 0 240 240"><!-- Ornament --><circle cx="120" cy="16" r="8"/><rect x="104" y="24" width="32" height="22" rx="5"/><circle cx="120" cy="134" r="90"/><ellipse cx="120" cy="134" rx="42" ry="90"/><path d="M120 44 V224"/></symbol>
+  <symbol id="icon-2" viewBox="0 0 240 240"><!-- Snowflake --><path d="M120 20 V220 M33.4 70 L206.6 170 M33.4 170 L206.6 70"/><path transform="translate(120 120) rotate(0)" d="M-24 -82 L0 -60 L24 -82 M-14 -46 L0 -34 L14 -46"/><path transform="translate(120 120) rotate(60)" d="M-24 -82 L0 -60 L24 -82 M-14 -46 L0 -34 L14 -46"/><path transform="translate(120 120) rotate(120)" d="M-24 -82 L0 -60 L24 -82 M-14 -46 L0 -34 L14 -46"/><path transform="translate(120 120) rotate(180)" d="M-24 -82 L0 -60 L24 -82 M-14 -46 L0 -34 L14 -46"/><path transform="translate(120 120) rotate(240)" d="M-24 -82 L0 -60 L24 -82 M-14 -46 L0 -34 L14 -46"/><path transform="translate(120 120) rotate(300)" d="M-24 -82 L0 -60 L24 -82 M-14 -46 L0 -34 L14 -46"/></symbol>
+  <symbol id="icon-3" viewBox="0 0 240 240"><!-- Gift --><rect x="28" y="82" width="184" height="36" rx="6"/><rect x="40" y="118" width="160" height="106" rx="6"/><path d="M120 82 V224"/><path d="M120 82 C100 36 60 40 70 64 C78 82 104 82 120 82 Z"/><path d="M120 82 C140 36 180 40 170 64 C162 82 136 82 120 82 Z"/></symbol>
+  <symbol id="icon-4" viewBox="0 0 240 240"><!-- Candy cane --><path d="M134 224 L166 224 L166 80 A56 56 0 0 0 54 80 L54 104 A16 16 0 0 0 86 104 L86 80 A24 24 0 0 1 134 80 Z"/><path d="M134 206 L166 190 M134 172 L166 156 M134 138 L166 122 M134 104 L160 91 M110 24 V56 M70.4 40.4 L93 63 M149.6 40.4 L127 63"/></symbol>
+  <symbol id="icon-5" viewBox="0 0 240 240"><!-- Bell --><circle cx="120" cy="26" r="10"/><path d="M120 36 C78 36 64 76 62 118 C60 154 50 172 30 188 L210 188 C190 172 180 154 178 118 C176 76 162 36 120 36 Z"/><path d="M66 150 H174"/><circle cx="120" cy="206" r="16"/></symbol>
+  <symbol id="icon-6" viewBox="0 0 240 240"><!-- Mitten --><path d="M70 186 L70 136 C52 130 34 106 44 88 C52 74 70 78 78 98 L78 76 C78 26 158 26 158 76 L158 186 Z"/><rect x="60" y="186" width="108" height="36" rx="8"/><path d="M118 112 Q120.88 127.12 136 130 Q120.88 132.88 118 148 Q115.12 132.88 100 130 Q115.12 127.12 118 112 Z"/></symbol>
+  <symbol id="icon-7" viewBox="0 0 240 240"><!-- Gingerbread --><circle cx="120" cy="52" r="30"/><path d="M100 84 L62 98 C44 104 46 132 64 130 L94 126 L80 194 C76 214 100 222 108 204 L120 172 L132 204 C140 222 164 214 160 194 L146 126 L176 130 C194 132 196 104 178 98 L140 84 Z"/><circle cx="110" cy="48" r="4.5" fill="currentColor" stroke="none"/><circle cx="130" cy="48" r="4.5" fill="currentColor" stroke="none"/><path d="M108 62 Q120 72 132 62"/><circle cx="120" cy="108" r="5" fill="currentColor" stroke="none"/><circle cx="120" cy="132" r="5" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="icon-8" viewBox="0 0 240 240"><!-- Snowman --><rect x="98" y="6" width="44" height="30" rx="3"/><path d="M82 36 H158"/><circle cx="120" cy="68" r="32"/><circle cx="120" cy="162" r="62"/><circle cx="110" cy="62" r="4.5" fill="currentColor" stroke="none"/><circle cx="130" cy="62" r="4.5" fill="currentColor" stroke="none"/><path d="M120 72 L142 78 L120 82 Z"/><circle cx="120" cy="142" r="5" fill="currentColor" stroke="none"/><circle cx="120" cy="168" r="5" fill="currentColor" stroke="none"/><path d="M62 148 L26 120 M178 148 L214 120"/></symbol>
+  <symbol id="icon-9" viewBox="0 0 240 240"><!-- Wreath --><circle cx="120" cy="112" r="88"/><circle cx="120" cy="112" r="52"/><circle cx="64" cy="64" r="7" fill="currentColor" stroke="none"/><circle cx="80" cy="52" r="7" fill="currentColor" stroke="none"/><circle cx="60" cy="84" r="7" fill="currentColor" stroke="none"/><path fill="var(--door)" d="M120 200 C102 172 66 178 72 198 C78 218 104 214 120 200 Z"/><path fill="var(--door)" d="M120 200 C138 172 174 178 168 198 C162 218 136 214 120 200 Z"/><path d="M112 208 L96 234 M128 208 L144 234"/></symbol>
+  <symbol id="icon-10" viewBox="0 0 240 240"><!-- Cocoa --><path d="M50 100 L60 212 C61 222 68 226 76 226 L148 226 C156 226 163 222 164 212 L174 100 Z"/><path d="M170 128 C210 126 212 186 162 186"/><path d="M88 80 C78 64 98 52 88 32 M120 80 C110 64 130 52 120 32 M152 80 C142 64 162 52 152 32"/><path d="M112 178 C88 162 92 142 104 144 C108 145 111 148 112 152 C113 148 116 145 120 144 C132 142 136 162 112 178 Z"/></symbol>
+  <symbol id="icon-11" viewBox="0 0 240 240"><!-- Tree --><path d="M120 30 L166 90 L148 90 L186 156 L162 156 L204 222 L36 222 L78 156 L54 156 L92 90 L74 90 Z"/><path stroke-width="5" d="M120 4 V24 M111.3 9 L128.7 19 M111.3 19 L128.7 9"/></symbol>
+  <symbol id="icon-12" viewBox="0 0 240 240"><!-- Star --><path d="M120.0 24.0 L145.9 92.4 L218.9 95.9 L161.8 141.6 L181.1 212.1 L120.0 172.0 L58.9 212.1 L78.2 141.6 L21.1 95.9 L94.1 92.4 Z"/><path d="M40 28 Q42.24 43.12 54 46 Q42.24 48.88 40 64 Q37.76 48.88 26 46 Q37.76 43.12 40 28 Z"/></symbol>
+</svg>
+
+<main>
+  <h1><a href="https://www.linkedin.com/feed/hashtag/12daysofflutter/" target="_blank" rel="noopener noreferrer">#12DaysOf<em>Flutter</em></a></h1>
+  <ol id="doors" aria-label="Calendar"></ol>
+  <p id="message" class="unseen" role="status"></p>
+  <noscript><p>Turn on JavaScript to open the doors.</p></noscript>
+</main>
+
+<footer class="page-end">
+  <span>© <span id="years">2026</span> <a href="https://www.linkedin.com/in/evanca/" target="_blank" rel="noopener noreferrer">Ivanna Kaceviča</a></span>
+  <span>Flutter is a trademark of Google LLC, which isn’t affiliated with this calendar.</span>
+</footer>
+
+<dialog id="viewer" tabindex="-1" aria-labelledby="viewer-title">
+  <header>
+    <h2 id="viewer-title" data-part="title"></h2>
+    <button type="button" data-part="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </header>
+  <div class="track" data-part="track"></div>
+  <button type="button" data-part="prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button type="button" data-part="next" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <footer><span data-part="count" aria-live="polite"></span><span data-part="links"></span></footer>
+</dialog>
+</body>
+</html>

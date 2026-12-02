@@ -1,0 +1,30 @@
+{
+  "title": "Sealed classes",
+  "post": null,
+  "slides": [
+    {
+      "src": "01.webp",
+      "alt": "12 days of Flutter Day 1 / 12 Sealed classes"
+    },
+    {
+      "src": "02.webp",
+      "alt": "In plain words A known set of subtypes You create a direct subtype of a class when yours extends or implements it. 01 Sealed class Since Dart 3.0, you mark a class sealed and write its direct subtypes in the same library, such as one Dart file. 02 Exhaustiveness check You get a compile error if a subtype matches no case in your switch. Enums, which are known sets of values, have the same check."
+    },
+    {
+      "src": "03.webp",
+      "alt": "Key idea Cover the subtypes Switch compiles sealed class Shape Square Circle You write a case for Square and for Circle. Switch won’t compile sealed class Vehicle Car Truck Bicycle You leave out a case for Bicycle. Known subtypes You can’t create a Vehicle itself, and you write its direct subtypes in its library (one file in this example), where the compiler can find them all. If you add a direct subtype You get a compile error until you add its case, unless a catch-all case such as _ covers it."
+    },
+    {
+      "src": "04.webp",
+      "alt": "Example In real code A sealed class and its subtypes sealed class Shape {} class Square implements Shape { final double length; Square(this.length); } class Circle implements Shape { final double radius; Circle(this.radius); } You write a case per line and get the matching case’s value: double calculateArea(Shape shape) => switch (shape) { Square( length: var l) => l * l, Circle(radius: var r) => math.pi * r * r, }; implements With extends, you inherit Shape’s code (none here). length: var l If it’s a Square, you read its length as l. Source: Branches on dart.dev. For math.pi, add import 'dart:math' as math;"
+    },
+    {
+      "src": "05.webp",
+      "alt": "In practice Switch over related types Use sealed with a switch when both apply 01 Different code You write all the related types, and a job such as area needs different code for each. 02 A single function You want that code in one function instead of an area() method in each class. The benefit You add a subtype and find the switches to update (those with no catch-all) from their compile errors. Sources: dart.dev (Class modifiers, Class modifiers for API maintainers, Branches, Patterns, Libraries, Glossary)"
+    },
+    {
+      "src": "06.webp",
+      "alt": "Thanks for reading Follow me for more Flutter & AI"
+    }
+  ]
+}

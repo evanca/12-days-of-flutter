@@ -1,0 +1,26 @@
+html:has(#viewer[open]) { overflow: hidden; }
+#viewer { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--charcoal); color: var(--white); outline: none; overscroll-behavior: contain; }
+#viewer[open] { display: grid; grid-template-rows: 64px minmax(0, 1fr) 64px; }
+#viewer header, #viewer footer { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-inline: clamp(16px, 2.4vw, 32px); }
+#viewer h2 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.01em; }
+[data-part='count'] { font-variant-numeric: tabular-nums; }
+[data-part='links'] { display: flex; gap: 22px; }
+[data-part='links'] a { text-decoration: underline; text-underline-offset: .25em; }
+
+/* One 4:5 slide, as large as the space between the bars allows */
+.track { --w: min(86vw, calc((100dvh - 136px) * .8)); display: flex; align-items: center; gap: 20px; padding-inline: calc((100vw - var(--w)) / 2); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.track::-webkit-scrollbar { display: none; }
+.track img { flex: none; width: var(--w); height: auto; aspect-ratio: 4 / 5; border-radius: 12px; background: var(--brand); scroll-snap-align: center; opacity: .35; transition: opacity .2s; cursor: pointer; }
+.track img[data-current] { opacity: 1; cursor: default; }
+
+#viewer button { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 999px; background: #3B3C45; color: inherit; cursor: pointer; }
+#viewer button:hover { background: #55565F; }
+#viewer button:active { transform: scale(.96); }
+#viewer button:disabled { visibility: hidden; }
+#viewer svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+[data-part='prev'], [data-part='next'] { position: fixed; top: calc(50% - 24px); }
+[data-part='prev'] { left: clamp(12px, 2.4vw, 32px); }
+[data-part='next'] { right: clamp(12px, 2.4vw, 32px); }
+
+@media (max-width: 700px) { [data-part='prev'], [data-part='next'] { display: none !important; } }
+@media (prefers-reduced-motion: reduce) { .track img { transition: none; } }
