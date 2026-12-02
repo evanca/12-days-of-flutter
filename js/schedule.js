@@ -1,6 +1,7 @@
 // When each day opens. A day without a line here stays locked and shows no date.
 const REVEALS = {
   1: '2026-12-02T00:00:00+02:00',
+  2: '2026-12-03T00:00:00+02:00',
 };
 const TIME_ZONE = 'Europe/Riga';
 export const DAYS = 12;
