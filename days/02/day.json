@@ -1,0 +1,30 @@
+{
+  "title": "Image caching",
+  "post": null,
+  "slides": [
+    {
+      "src": "01.webp",
+      "alt": "12 days of Flutter Day 2 / 12 Image caching"
+    },
+    {
+      "src": "02.webp",
+      "alt": "In plain words Pop-in and precaching You include a file, such as a picture, in your app as an asset by listing it in pubspec.yaml. 01 Pop-in If Flutter hasn’t loaded an image, you see the screen without it. 02 Precache Flutter keeps loaded images in its image cache. You load an image there before you show it."
+    },
+    {
+      "src": "03.webp",
+      "alt": "Key idea Load on show or precache Load on show No extra code The image can pop in. Precached One more call If the image loaded and the cache holds it, it appears with the next screen. Memory A precached image takes memory before you show it. Past 100 MB by default, the cache drops the image used longest ago."
+    },
+    {
+      "src": "04.webp",
+      "alt": "Example Code example pubspec.yaml flutter: assets: - assets/habits.png In the welcome screen’s State, you precache the image: @override void didChangeDependencies () { super.didChangeDependencies(); precacheImage (const AssetImage('assets/habits.png'), context); } On the next screen, you show it with the same path: Image.asset('assets/habits.png') didChangeDependencies Flutter runs it after initState and when settings that precacheImage reads, such as pixel density, change. precacheImage You don’t need to await it; the image starts loading while you see the welcome screen. Source: my example, following api.flutter.dev and docs.flutter.dev"
+    },
+    {
+      "src": "05.webp",
+      "alt": "In practice Precache on a welcome screen If your app has a welcome screen, you can precache the next screen’s images there. Not in initState precacheImage reads settings from context, which you shouldn’t do there. cacheWidth, cacheHeight If you set them, you precache a ResizeImage of the same size, so the cache finds the smaller copy. Fade-in If an image loads after its screen appears, you can fade it in with FadeInImage or frameBuilder. Sources: api.flutter.dev (precacheImage, Image, Image.asset, ImageFrameBuilder, ImageCache, AssetImage, ImageProvider, ResizeImage, State, createLocalImageConfiguration), docs.flutter.dev (Adding assets and images, Fade in images with a placeholder), the Flutter blog post on image placeholders and precaching"
+    },
+    {
+      "src": "06.webp",
+      "alt": "Thanks for reading Follow me for more Flutter & AI"
+    }
+  ]
+}
