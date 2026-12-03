@@ -1,0 +1,30 @@
+{
+  "title": "Result objects",
+  "post": null,
+  "slides": [
+    {
+      "src": "01.webp",
+      "alt": "12 days of Flutter Day 3 / 12 Result objects"
+    },
+    {
+      "src": "02.webp",
+      "alt": "In plain words Errors as values Your code throws an exception when something unexpected happens. Your function can return a Result: your own sealed class, with subclasses Ok and Error. Success Result Ok List<Habit> It holds the value. Failure Result Error Exception It holds the exception."
+    },
+    {
+      "src": "03.webp",
+      "alt": "Key idea Dart checks the switch You forget to handle a failed server call. Throw No catch habits = await loadHabits(); compiles can crash Dart doesn’t make you catch it. Sealed Result No Error case switch (result) { case Ok<List<Habit>>(): habits = result.value; } won’t compile run Dart flags it before your app runs."
+    },
+    {
+      "src": "04.webp",
+      "alt": "Example Code example Future<Result<List<Habit>>> loadHabits() async { try { return Result.ok (await fetchHabitsFromServer()); // an Ok } on Exception catch (e) { // server call failed return Result.error (e); // an Error } } In your view model, a ChangeNotifier, you switch on the Result: class HabitsViewModel extends ChangeNotifier { List<Habit> habits = []; Exception? error; Future<void> load() async { final result = await loadHabits(); switch (result) { case Ok <List<Habit>>(): habits = result.value; case Error <List<Habit>>(): // without it: won’t compile error = result.error; } notifyListeners(); } } Source: my example, following docs.flutter.dev and dart.dev"
+    },
+    {
+      "src": "05.webp",
+      "alt": "In practice In a large app Layers can throw, and you might forget a catch. The docs’ example ApiClientService It catches the exception and returns a Result. Result UserProfileRepository It returns that Result. Result UserProfileViewModel Its switch has to cover Ok and Error. Get the class Copy the class from the page “Error handling with Result objects” on docs.flutter.dev. Sources: docs.flutter.dev (Error handling with Result objects), dart.dev (Error handling, Class modifiers)"
+    },
+    {
+      "src": "06.webp",
+      "alt": "Thanks for reading Follow me for more Flutter & AI"
+    }
+  ]
+}
