@@ -1,0 +1,30 @@
+{
+  "title": "Layout errors",
+  "post": null,
+  "slides": [
+    {
+      "src": "01.webp",
+      "alt": "12 days of Flutter Day 4 / 12 Layout errors"
+    },
+    {
+      "src": "02.webp",
+      "alt": "In plain words Two layout errors A parent gives each child a size limit or no limit. 01 Overflow 'A RenderFlex overflowed…' You see stripes where children don’t fit in their Row or Column. 02 Unbounded height 'Vertical viewport was given unbounded height' A ListView gets no height limit, so Flutter can’t size it."
+    },
+    {
+      "src": "03.webp",
+      "alt": "Key idea No size limit Overflow Long text in a Row Row Text The Row gives the text no width limit and overflows. Unbounded height A ListView in a Column Column Text ListView ∞ The Column gives the ListView no height limit. Fix in both Wrap the child in Expanded to give it the remaining space."
+    },
+    {
+      "src": "04.webp",
+      "alt": "Example In real code Unbounded height Inside a Column · throws the error const Text('Header'), ListView( children: const <Widget>[ ListTile(leading: Icon(Icons.map), title: Text('Map')), ListTile(leading: Icon(Icons.subway), title: Text('Subway')), ],), You wrap the ListView in Expanded: const Text('Header'), Expanded( child: ListView( children: const <Widget>[ ListTile(leading: Icon(Icons.map), title: Text('Map')), ListTile(leading: Icon(Icons.subway), title: Text('Subway')), ],),), Full example: Common Flutter errors on docs.flutter.dev"
+    },
+    {
+      "src": "05.webp",
+      "alt": "In practice Pick the fix Column Text Expanded Remaining space Wrap the child in Expanded or Flexible. Column Text ListView Set height Give the ListView a height with a SizedBox. Column overflow Swap the Column for a ListView so the content scrolls. ListView Sources: docs.flutter.dev (Common Flutter errors, Understanding constraints), api.flutter.dev (Row, Column, Expanded)"
+    },
+    {
+      "src": "06.webp",
+      "alt": "Thanks for reading Follow me for more Flutter & AI"
+    }
+  ]
+}
