@@ -1,0 +1,30 @@
+{
+  "title": "Golden tests",
+  "post": null,
+  "slides": [
+    {
+      "src": "01.webp",
+      "alt": "12 days of Flutter Day 5 / 12 Golden tests"
+    },
+    {
+      "src": "02.webp",
+      "alt": "In plain words A saved image You use a golden test to check how your widget looks against a saved image, the golden file. 01 Save flutter test --update-goldens You create or update the golden file. 02 Compare flutter test A plain run checks your widget against it, pixel for pixel."
+    },
+    {
+      "src": "03.webp",
+      "alt": "Key idea Exact match With flutter test, the default comparator needs an exact match. Pass Same pixels The test passes. Fail One pixel off The test fails. Failures folder In a failures folder, the test saves both images and two diff images that show what changed."
+    },
+    {
+      "src": "04.webp",
+      "alt": "Example In real code Widget test inside testWidgets() await tester.pumpWidget(const MyWidget()); await expectLater( find.byType(MyWidget), matchesGoldenFile('myWidget.png'),); // fails if one pixel is off You create myWidget.png with: flutter test --update-goldens pumpWidget builds and renders MyWidget, and find.byType finds it. myWidget.png can show the whole test screen around MyWidget. Test files go in the test folder and end in _test.dart. By default, myWidget.png and the failures folder sit next to the test file. Full test, with a custom font: matchesGoldenFile on api.flutter.dev"
+    },
+    {
+      "src": "05.webp",
+      "alt": "In practice Fonts and upgrades Real fonts Test text shows as boxes by default. With real fonts, golden files can differ between operating systems. Flutter upgrade A new version can fail the test. Check the diff images before you update the image. Small differences Write your own comparator that allows a tolerance. Sources: api.flutter.dev (matchesGoldenFile, goldenFileComparator, LocalFileComparator), docs.flutter.dev (Testing Flutter apps, An introduction to widget testing, An introduction to unit testing, Notable rendering and layout changes after v3.7)"
+    },
+    {
+      "src": "06.webp",
+      "alt": "Thanks for reading Follow me for more Flutter & AI"
+    }
+  ]
+}
