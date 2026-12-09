@@ -1,0 +1,30 @@
+{
+  "title": "Slivers",
+  "post": null,
+  "slides": [
+    {
+      "src": "01.webp",
+      "alt": "12 days of Flutter Day 6 / 12 Slivers"
+    },
+    {
+      "src": "02.webp",
+      "alt": "In plain words Pieces of a scroll A sliver is a portion of a scrollable area. 01 Sliver SliverList and SliverAppBar are two of several kinds. 02 CustomScrollView It combines several slivers in one scroll view."
+    },
+    {
+      "src": "03.webp",
+      "alt": "Key idea One sliver or several A ListView works like a CustomScrollView with one SliverList. ListView Uses one SliverList ListView SliverList By default, it leaves room for the status bar. CustomScrollView Slivers you choose CustomScrollView SliverAppBar SliverList Without a SliverAppBar on top, wrap the first sliver in SliverSafeArea with bottom: false."
+    },
+    {
+      "src": "04.webp",
+      "alt": "Example In real code Docs An app bar above a list home: Scaffold( body: CustomScrollView( slivers: [ // both in here: they scroll as one const SliverAppBar( title: Text(title), // Pin the app bar when scrolling pinned: true, // Display a placeholder widget to // visualize the shrinking size. flexibleSpace: Placeholder(), // Make the initial height of the // SliverAppBar larger than normal. expandedHeight: 200,), SliverList.builder( itemBuilder: (context, index) => ListTile(title: Text('Item #$index')), itemCount: 50,), ],),), Its SliverAppBar keeps its title clear of the status bar. The lime comment is mine. The full example, with the title constant, is in the cookbook on docs.flutter.dev."
+    },
+    {
+      "src": "05.webp",
+      "alt": "In practice Start with ListView One ListView can show headings between its rows. Switch to CustomScrollView when one scroll needs CustomScrollView SliverToBoxAdapter SliverGrid SliverList A grid and a list A shop’s categories and products scroll as one. CustomScrollView SliverAppBar SliverList CustomScrollView SliverAppBar SliverList A shrinking header With an expandedHeight and a photo in flexibleSpace, the app bar shrinks as you scroll. Sources: docs.flutter.dev (Using slivers, Scrolling, Understanding constraints, the floating app bar and mixed list cookbooks), api.flutter.dev (CustomScrollView, ListView, SliverAppBar, FlexibleSpaceBar, SliverToBoxAdapter, SliverSafeArea)"
+    },
+    {
+      "src": "06.webp",
+      "alt": "Thanks for reading Follow me for more Flutter & AI"
+    }
+  ]
+}
