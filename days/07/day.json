@@ -1,0 +1,30 @@
+{
+  "title": "Dot shorthands",
+  "post": null,
+  "slides": [
+    {
+      "src": "01.webp",
+      "alt": "12 days of Flutter Day 7 / 12 Dot shorthands"
+    },
+    {
+      "src": "02.webp",
+      "alt": "In plain words Leave out the type Since Dart 3.10, you can write .running for Status.running. 01 Context type It’s the type Dart expects at that spot, like a variable’s type. 02 Dot shorthand It works for constructors and static members, like enum values."
+    },
+    {
+      "src": "03.webp",
+      "alt": "Key idea Dart reads the context type Variable Status currentStatus = .running; Dart takes Status from the variable. Parameter String colorCode( LogLevel level) colorCode( .warning) Dart takes LogLevel from the parameter. Won’t compile A statement can’t start with a dot, as in .log('Hello');"
+    },
+    {
+      "src": "04.webp",
+      "alt": "Example In real code Without dot shorthands Container( alignment: Alignment.center, padding: const EdgeInsets.all(16.0), You can leave out the type name: With dot shorthands Container( alignment: .center, // Instead of Alignment.center, padding: const .all (16.0), // Instead of EdgeInsets.all(16.0) Full example: Dot shorthands in Flutter, on docs.flutter.dev"
+    },
+    {
+      "src": "05.webp",
+      "alt": "In practice In widget properties Two common targets in Flutter .center Enums You write mainAxisAlignment: .center for MainAxisAlignment.center in a Column. .bold Static properties You write fontWeight: .bold for FontWeight.bold in a TextStyle. Needs Flutter 3.38 You need Flutter 3.38 or later, and an sdk: minimum of 3.10 in pubspec.yaml. Sources: dart.dev (Dot shorthands, Glossary, Language versioning, Changelog), docs.flutter.dev, flutter.dev blog"
+    },
+    {
+      "src": "06.webp",
+      "alt": "Thanks for reading Follow me for more Flutter & AI"
+    }
+  ]
+}
