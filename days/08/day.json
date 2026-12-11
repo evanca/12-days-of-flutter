@@ -1,0 +1,30 @@
+{
+  "title": "Conference talks",
+  "post": null,
+  "slides": [
+    {
+      "src": "01.webp",
+      "alt": "12 days of Flutter Day 8 / 12 Conference talks"
+    },
+    {
+      "src": "02.webp",
+      "alt": "In plain words Hundreds of past talks One page lists the talks of 24 Flutter events. My list happycode.studio/flutter_conferences_public Filter talks by title, speaker, tag… You filter them by a topic you want to learn."
+    },
+    {
+      "src": "03.webp",
+      "alt": "Key idea Throw a watch party Some of these talks have a video on YouTube. You pick a talk on the page. You search its title and conference on YouTube. You watch it with your team."
+    },
+    {
+      "src": "04.webp",
+      "alt": "Example On the page side project Turn Your Flutter Side Project into a Real Product Daria Orlova · FlutterCon Europe 2026 You search its title and conference on YouTube: On YouTube Turn Your Flutter Side Project into a Real Product FlutterCon Europe 2026 Turn Your Flutter Side Project into a Real Product - Daria Orlova | next app devCon 2026 The title and speaker match. FlutterCon Europe 2026 was part of next app devCon. My list: happycode.studio/flutter_conferences_public"
+    },
+    {
+      "src": "05.webp",
+      "alt": "In practice Pick one for your team On the page Full abstract Read the abstract If a talk has one, you see what it covers. Tags Session, Introductory and overview, Animations Check the level Some talks carry a level tag, from Introductory to Expert. On YouTube No result You search the title and speaker, or pick another talk. Sources: happycode.studio/flutter_conferences_public (my own list, December 2026) and the talks’ videos on YouTube"
+    },
+    {
+      "src": "06.webp",
+      "alt": "Thanks for reading Follow me for more Flutter & AI"
+    }
+  ]
+}
