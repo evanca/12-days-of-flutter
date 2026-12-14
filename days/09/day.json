@@ -1,0 +1,30 @@
+{
+  "title": "Flavors",
+  "post": null,
+  "slides": [
+    {
+      "src": "01.webp",
+      "alt": "12 days of Flutter Day 9 / 12 Flavors"
+    },
+    {
+      "src": "02.webp",
+      "alt": "In plain words Flutter flavors A flavor holds the settings for one version of your app. 01 Android build.gradle.kts You add each flavor as a product flavor. 02 iOS & macOS Xcode scheme You add a scheme with its own configurations in Xcode. On Linux and Windows (Flutter 3.47+), you can use --flavor with no native setup."
+    },
+    {
+      "src": "03.webp",
+      "alt": "Key idea You name each flavor, then run it with --flavor. staging flutter run --flavor staging appFlavor holds 'staging' production flutter run --flavor production appFlavor holds 'production' Same Dart code You read appFlavor in main() to pick each flavor's settings."
+    },
+    {
+      "src": "04.webp",
+      "alt": "Example Android build Console flutter build apk --flavor staging In Dart, you branch on appFlavor: Dart · main() import 'package:flutter/services.dart'; void main() { // appFlavor will match the flavor name from build.gradle.kts if ( appFlavor == 'production') { // Logic for production environment Config.apiUrl = 'https://api.flavors_example.com'; } else if ( appFlavor == 'staging') { // Logic for staging environment Config.apiUrl = 'https://staging.api.flavors_example.com'; } runApp(const MyApp()); } With no --flavor and no default-flavor, appFlavor is null. The docs leave Config to you. Full steps: the Set up Flutter flavors guides on docs.flutter.dev"
+    },
+    {
+      "src": "05.webp",
+      "alt": "In practice Name and icon Set each flavor's app name and icon per platform. M My App [TEST] --flavor staging M My App --flavor production Default flavor Set default-flavor in pubspec.yaml to run that flavor without --flavor. Sources: docs.flutter.dev (Flutter flavors for Android, iOS and macOS, Linux, Windows; pubspec options), api.flutter.dev (appFlavor)"
+    },
+    {
+      "src": "06.webp",
+      "alt": "Thanks for reading Follow me for more Flutter & AI"
+    }
+  ]
+}
