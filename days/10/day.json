@@ -1,0 +1,30 @@
+{
+  "title": "Accessibility",
+  "post": null,
+  "slides": [
+    {
+      "src": "01.webp",
+      "alt": "12 days of Flutter Day 10 / 12 Accessibility"
+    },
+    {
+      "src": "02.webp",
+      "alt": "In plain words Flutter's standard widgets build an accessibility tree for screen readers. 01 Describe Semantics(label: …) You add a description where your app needs one. 02 Test meetsGuideline(…) You check your UI against Flutter's recommendations in a widget test."
+    },
+    {
+      "src": "03.webp",
+      "alt": "Key idea Size and contrast Tap size 24×24 fail 48×48 pass 48×48 dp Android guideline 44×44 pt iOS guideline Use at least 48×48 for all tap targets, as in the docs' checklist. Text contrast Send 1.8:1 fail Send 5.3:1 pass 4.5:1 small text (W3C) 3:1 large text: 18 pt, or 14 pt bold The test estimates contrast on text. The test flags tap targets with no label."
+    },
+    {
+      "src": "04.webp",
+      "alt": "Example In real code Widget test test/a11y_test.dart testWidgets('Follows a11y guidelines', (tester) async { final SemanticsHandle handle = tester.ensureSemantics(); await tester.pumpWidget(const AccessibleApp()); await expectLater( tester, meetsGuideline(androidTapTargetGuideline)); await expectLater( tester, meetsGuideline(iOSTapTargetGuideline)); await expectLater( tester, meetsGuideline(labeledTapTargetGuideline)); await expectLater( tester, meetsGuideline(textContrastGuideline)); handle.dispose(); }); a11y means accessibility. AccessibleApp is the docs' sample widget. I left out the imports and main(). Full test: Accessibility testing on docs.flutter.dev"
+    },
+    {
+      "src": "05.webp",
+      "alt": "In practice 01 In code Add the checks to your widget tests or a file like test/a11y_test.dart. 02 By hand For Android, scan with Accessibility Scanner and try TalkBack. For iOS, scan with Accessibility Inspector (Xcode) and try VoiceOver. Beyond the tests Work through the docs' release checklist, like the largest text sizes. Sources: docs.flutter.dev (Accessibility, Accessibility testing, UI design & styling, Accessibility technologies), api.flutter.dev (Semantics, meetsGuideline, the guidelines)"
+    },
+    {
+      "src": "06.webp",
+      "alt": "Thanks for reading Follow me for more Flutter & AI"
+    }
+  ]
+}
