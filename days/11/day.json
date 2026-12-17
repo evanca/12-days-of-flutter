@@ -1,0 +1,30 @@
+{
+  "title": "Isolates",
+  "post": null,
+  "slides": [
+    {
+      "src": "01.webp",
+      "alt": "12 days of Flutter Day 11 / 12 Isolates"
+    },
+    {
+      "src": "02.webp",
+      "alt": "In plain words One main isolate By default, your Flutter app does all its work on one isolate. 01 Isolate Like a thread, with its own memory Isolates share no state; they pass messages to each other. 02 Jank Jerky motion in your UI A computation on the main isolate that can’t finish between two frames can cause it."
+    },
+    {
+      "src": "03.webp",
+      "alt": "Key idea A helper isolate Without One isolate main isolate jsonDecode With a large file, the UI stops responding until the decode ends. With Isolate.run Two isolates main isolate Isolate.run helper isolate jsonDecode The main isolate keeps running while the helper decodes the file. After the decode Isolate.run returns the result and shuts the helper down."
+    },
+    {
+      "src": "04.webp",
+      "alt": "Example Isolate.run You load the asset on the main isolate and decode it in Isolate.run. // Produces a list of 211,640 photo objects. // (The JSON file is ~20MB.) Future<List<Photo>> getPhotos() async { final String jsonString = await rootBundle.loadString('assets/photos.json'); final List<Photo> photos = await Isolate.run<List<Photo>>(() { final List<Object?> photoData = jsonDecode(jsonString) as List<Object?>; return photoData.cast<Map<String, Object?>>() .map(Photo.fromJson).toList(); }); return photos; } The docs page doesn’t show the imports or the Photo class. Full page: Concurrency and isolates on docs.flutter.dev"
+    },
+    {
+      "src": "05.webp",
+      "alt": "In practice Use isolates when large computations cause UI jank. 01 Common uses You use them to parse large data files or process photos and video. 02 Repeated work You might get better performance from a long-lived isolate than from repeated Isolate.run calls. Limits In a helper, you can’t use rootBundle or do UI work. Web apps can’t start helper isolates; compute() runs on their main thread. Source: docs.flutter.dev (Concurrency and isolates)"
+    },
+    {
+      "src": "06.webp",
+      "alt": "Thanks for reading Follow me for more Flutter & AI"
+    }
+  ]
+}
